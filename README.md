@@ -159,6 +159,36 @@ Each processed paper generates a log file in `logs/` containing:
 - Step 2: Extracted data table
 - Step 3: Validation report (if enabled)
 
+## LLM Models Used
+
+This pipeline leverages state-of-the-art Large Language Models through the OpenRouter API:
+
+### Gemini 3 Flash Preview (`google/gemini-3-flash-preview`)
+
+- **Purpose:** Primary model for both PDF-to-Markdown conversion and data extraction
+- **Provider:** Google
+- **Why chosen:**
+  - **Excellent document understanding** - Strong capabilities in processing scientific papers with complex layouts
+  - **Fast and cost-effective** - Flash variant provides quick responses with good quality
+  - **Long context window** - Can handle full-length academic papers without truncation
+  - **Strong reasoning** - Capable of chain-of-thought extraction for structured data
+
+### Model Capabilities Utilized
+
+| Capability | Application |
+|------------|-------------|
+| **Vision** | Reading PDF content via base64 encoding (Step 1) |
+| **Long Context** | Processing full academic papers in Markdown format (Step 2) |
+| **Chain-of-Thought** | Step-by-step reasoning with evidence for each extracted field |
+| **Structured Output** | Generating validated JSON matching Pydantic schemas |
+
+### API Provider: OpenRouter
+
+OpenRouter is used as the API gateway, providing:
+- Unified access to multiple LLM providers
+- Standardized API format (OpenAI-compatible)
+- Easy model switching without code changes
+
 ## Configuration
 
 ### Model Selection
